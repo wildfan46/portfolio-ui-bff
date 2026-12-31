@@ -1,12 +1,12 @@
 import os
-import boto3
-
-
-ssm = boto3.client("ssm")
 
 
 def get_param(name, decrypt=True):
-    return ssm.get_parameter(
+    # Imported here so requests that need no secrets (like /projects) skip
+    # creating an SSM client.
+    import boto3
+
+    return boto3.client("ssm").get_parameter(
         Name=name, WithDecryption=decrypt
     )["Parameter"]["Value"]
 
