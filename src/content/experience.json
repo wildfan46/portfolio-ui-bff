@@ -1,0 +1,118 @@
+[
+    {
+        "company": "Morgan Stanley",
+        "location": "Minneapolis, MN",
+        "roles": [
+            {
+                "title": "Senior Software Engineer",
+                "team": "Parametric Portfolio Management",
+                "date": "2026 - Present",
+                "impact": "Build and maintain trading software used by portfolio managers at Parametric, running on AWS ECS services built with Spring Boot and Java.",
+                "tags": [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "ECS"
+                ]
+            }
+        ]
+    },
+    {
+        "company": "Capital One",
+        "location": "Remote",
+        "roles": [
+            {
+                "title": "Software Engineer",
+                "team": "Expense Management",
+                "date": "2025 - 2026",
+                "impact": "Modernized and maintained a full-stack application used by 1000+ customers weekly to manage their business expenses.",
+                "tags": [
+                    "Python",
+                    "Angular",
+                    "TypeScript",
+                    "AWS"
+                ]
+            },
+            {
+                "title": "Software Engineer",
+                "team": "Business Insights",
+                "date": "2024 - 2025",
+                "impact": "Architected a new insights product for business banking customers and took it from zero to a working proof of concept.",
+                "tags": [
+                    "Python",
+                    "Angular",
+                    "TypeScript",
+                    "AWS"
+                ]
+            },
+            {
+                "title": "Software Engineer",
+                "team": "Payments as a Service",
+                "date": "2022 - 2024",
+                "impact": "Developed and maintained backend services that manage B2B buyer and supplier information.",
+                "tags": [
+                    "Python",
+                    "AWS"
+                ]
+            }
+        ]
+    },
+    {
+        "company": "SPS Commerce",
+        "location": "Minneapolis, MN",
+        "roles": [
+            {
+                "title": "Scrum Master",
+                "team": "Workflow",
+                "date": "2022",
+                "impact": "Ran the team's Agile ceremonies and coordinated dependencies across teams as business needs changed.",
+                "tags": [
+                    "Agile"
+                ]
+            },
+            {
+                "title": "Software Engineer",
+                "team": "Workflow",
+                "date": "2020 - 2022",
+                "impact": "Worked on the core Workflow platform that served 100% of the company's traffic. Completed a multi-year migration to the cloud and rebuilt the integration test suite so the team could release with more confidence.",
+                "tags": [
+                    "Java",
+                    "Spring Boot",
+                    "JUnit",
+                    "React",
+                    "TypeScript",
+                    "AWS"
+                ]
+            },
+            {
+                "title": "Associate Software Engineer II",
+                "team": "Workflow",
+                "date": "2019 - 2020",
+                "impact": "Helped move a legacy XML product to a modern microservices architecture.",
+                "tags": [
+                    "AWS",
+                    "Java",
+                    "Spring Boot"
+                ]
+            }
+        ]
+    },
+    {
+        "company": "Menards",
+        "location": "Eau Claire, WI",
+        "roles": [
+            {
+                "title": "Developer I",
+                "team": "Design-It and Desktop Systems",
+                "date": "2018 - 2019",
+                "impact": "Helped move a legacy desktop estimation tool to a modern web application.",
+                "tags": [
+                    "Angular",
+                    "TypeScript",
+                    "Java",
+                    "Spring Boot"
+                ]
+            }
+        ]
+    }
+]
