@@ -1,0 +1,30 @@
+[
+    {
+        "title": "Fantasy Football Assistant",
+        "description": "A Go backend and a scheduled Java Lambda that watch my fantasy football leagues and suggest roster moves. It serves a small UI and a Chrome extension, and drops reminders into my Todoist.",
+        "tech": ["Go", "Java", "AWS Lambda", "Chrome Extension", "Todoist"],
+        "type": "Full Stack",
+        "link": "https://github.com/wildfan46/ff-assistant"
+    },
+    {
+        "title": "Weather-Driven Task Automator",
+        "description": "An AWS Lambda that checks the Pirate Weather forecast each morning and adds weather-dependent chores, like mowing, to my Todoist.",
+        "tech": ["Python", "AWS Lambda", "Pirate Weather API", "Todoist"],
+        "type": "Automation",
+        "link": "https://github.com/wildfan46/task-checker"
+    },
+    {
+        "title": "Discord Count Bot",
+        "description": "A Discord bot built with Python that tracks and counts specific activities in a server, providing statistics and insights.",
+        "tech": ["Python", "AWS Lambda", "DynamoDB", "Discord API"],
+        "type": "Backend",
+        "link": "https://github.com/wildfan46/discord-count-bot"
+    },
+    {
+        "title": "This Website",
+        "description": "A single-page React and TypeScript site on Fly.io, plus a small Python Lambda backend that turns contact form notes into Todoist tasks.",
+        "tech": ["React", "TypeScript", "Tailwind CSS", "Python", "AWS Lambda"],
+        "type": "Full Stack",
+        "link": "https://github.com/wildfan46/portfolio-ui"
+    }
+]

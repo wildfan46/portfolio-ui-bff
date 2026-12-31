@@ -12,6 +12,18 @@ A backend-for-frontend (BFF) service for the portfolio-ui project. This service 
 - Provides custom endpoints optimized for luing-ui
 - Simplifies frontend logic by centralizing backend interactions
 
+## Endpoints
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/?view=site` | Returns the site's content sections from `src/content/`, for example `{"projects": [...]}`. Needs no Todoist config. Any other `view` is a 404. |
+| `POST` | `/` | Turns a contact form note (`email`, `description`) into a Todoist task. |
+| `GET` | `/` | Returns today's completed and open Todoist task counts. |
+
+### Moving a section to the BFF
+
+The site asks for `?view=site` once on load and uses each section in the response. Any section that's missing keeps the copy built into portfolio-ui. To serve another section, add its JSON file to `src/content/` and its response key to `SECTIONS` in `src/content.py`. The keys the site reads are `profile`, `experience`, `projects`, `skills` and `offTheClock`.
+
 ## Requirements
 
 - Python 3.7+
@@ -48,11 +60,11 @@ A backend-for-frontend (BFF) service for the portfolio-ui project. This service 
 
 ## Development
 
-- To run tests:
+- To run tests (they run on every pull request too, and need no AWS credentials):
     ```sh
+    pip install -r requirements-dev.txt
     pytest
     ```
-    (Or your preferred test runner.)
 
 - To contribute:
     1. Fork the repository.
