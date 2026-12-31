@@ -1,7 +1,7 @@
 import json
 
 from config import get_config
-from projects import load_projects
+from content import site_content
 import todoist
 
 CORS_HEADERS = {
@@ -11,16 +11,15 @@ CORS_HEADERS = {
 }
 
 
-def is_projects_request(event) -> bool:
-    """GET /projects, or GET /?view=projects for an API with only a root route."""
-    path = (event.get('path') or '').rstrip('/')
+def requested_view(event):
+    """The ?view= value of a request, or None."""
     params = event.get('queryStringParameters') or {}
-    return path.endswith('/projects') or params.get('view') == 'projects'
+    return params.get('view')
 
 
-def respond(body, extra_headers=None):
+def respond(body, extra_headers=None, status=200):
     return {
-        "statusCode": 200,
+        "statusCode": status,
         "headers": {**CORS_HEADERS, **(extra_headers or {})},
         "body": json.dumps(body)
     }
@@ -32,12 +31,12 @@ def lambda_handler(event, context):
 
     method = event.get('httpMethod')
 
-    # Project cards are public and static, so they need no Todoist config.
-    if method == "GET" and is_projects_request(event):
-        return respond(
-            {"projects": load_projects()},
-            {"Cache-Control": "public, max-age=300"}
-        )
+    view = requested_view(event)
+    if method == "GET" and view is not None:
+        # Site content is public and static, so it needs no Todoist config.
+        if view == "site":
+            return respond(site_content(), {"Cache-Control": "public, max-age=300"})
+        return respond({"message": f"unknown view: {view}"}, status=404)
 
     config = get_config()
 

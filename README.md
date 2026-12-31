@@ -16,11 +16,13 @@ A backend-for-frontend (BFF) service for the portfolio-ui project. This service 
 
 | Method | Path | What it does |
 | --- | --- | --- |
-| `GET` | `/projects` or `/?view=projects` | Returns `{"projects": [...]}` from `src/projects.json`, the project cards shown on the site. Needs no Todoist config. |
+| `GET` | `/?view=site` | Returns the site's content sections from `src/content/`, for example `{"projects": [...]}`. Needs no Todoist config. Any other `view` is a 404. |
 | `POST` | `/` | Turns a contact form note (`email`, `description`) into a Todoist task. |
 | `GET` | `/` | Returns today's completed and open Todoist task counts. |
 
-To change the projects on the site, edit `src/projects.json` and merge to main. The site keeps its own copy as a fallback if this call fails.
+### Moving a section to the BFF
+
+The site asks for `?view=site` once on load and uses each section in the response. Any section that's missing keeps the copy built into portfolio-ui. To serve another section, add its JSON file to `src/content/` and its response key to `SECTIONS` in `src/content.py`. The keys the site reads are `profile`, `experience`, `projects`, `skills` and `offTheClock`.
 
 ## Requirements
 
