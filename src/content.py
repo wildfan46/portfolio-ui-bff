@@ -7,7 +7,11 @@ CONTENT_DIR = Path(__file__).with_name("content")
 # Response key -> file in src/content/. The site keeps its own copy of any
 # section that isn't listed here, so sections can move over one at a time.
 SECTIONS = {
+    "profile": "profile.json",
+    "experience": "experience.json",
     "projects": "projects.json",
+    "skills": "skills.json",
+    "offTheClock": "offTheClock.json",
 }
 
 

@@ -16,13 +16,13 @@ A backend-for-frontend (BFF) service for the portfolio-ui project. This service 
 
 | Method | Path | What it does |
 | --- | --- | --- |
-| `GET` | `/?view=site` | Returns the site's content sections from `src/content/`, for example `{"projects": [...]}`. Needs no Todoist config. Any other `view` is a 404. |
+| `GET` | `/?view=site` | Returns the site's content sections from `src/content/`: `profile`, `experience`, `projects`, `skills` and `offTheClock`. Needs no Todoist config. Any other `view` is a 404. |
 | `POST` | `/` | Turns a contact form note (`email`, `description`) into a Todoist task. |
 | `GET` | `/` | Returns today's completed and open Todoist task counts. |
 
 ### Moving a section to the BFF
 
-The site asks for `?view=site` once on load and uses each section in the response. Any section that's missing keeps the copy built into portfolio-ui. To serve another section, add its JSON file to `src/content/` and its response key to `SECTIONS` in `src/content.py`. The keys the site reads are `profile`, `experience`, `projects`, `skills` and `offTheClock`.
+The site asks for `?view=site` once on load and uses each section in the response. Any section that's missing keeps the copy built into portfolio-ui. Every section the site reads (`profile`, `experience`, `projects`, `skills` and `offTheClock`) is served from here now. To change the site's content, edit the JSON file in `src/content/` and merge to main. The tests check each file has the shape the site accepts, because the site quietly falls back to its own copy of a section it can't use.
 
 ## Requirements
 
